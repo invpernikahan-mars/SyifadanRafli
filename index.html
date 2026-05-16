@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<!-- FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #fdf9f3;
+  color: #3b2f2f;
+}
+
+/* COVER */
+.cover{
+  position:relative;
+  height:100vh;
+  background:
+    linear-gradient(
+      rgba(255,255,255,.25),
+      rgba(255,255,255,.45)
+    ),
+    url('Foto4.jpg') center 20% / cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+.cover-box{
+  background: rgba(255,255,255,0.4);
+  padding: 50px;
+  text-align: center;
+  border-radius: 20px;
+  border: 3px solid #b89b5e;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+  position: relative;
+  z-index: 2;
+}
+.cover h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+}
+.cover button {
+  margin-top: 25px;
+  padding: 14px 35px;
+  background: #8b6b2e;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* SECTION */
+section {
+  padding: 90px 20px;
+  text-align: center;
+}
+section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+}
+
+/* DIVIDER */
+.divider {
+  width: 100px;
+  height: 4px;
+  background: #b89b5e;
+  margin: 20px auto;
+}
+
+/* GALERI (UKURAN DIKECILKAN) */
+.galeri{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+  gap:12px;
+  max-width:900px;
+  margin:0 auto;
+}
+
+.galeri img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:14px;
+  box-shadow:0 6px 15px rgba(0,0,0,.15);
+  transition:.4s;
+}
+
+.galeri img:hover{
+  transform:scale(1.05);
+}
+
+/* COUNTDOWN */
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.time-box {
+  background: #8b6b2e;
+  color: white;
+  padding: 10px 6px;
+  border-radius: 10px;
+  min-width: 60px;
+}
+
+/* RSVP */
+.rsvp {
+  background: #8b6b2e;
+  color: white;
+  padding: 60px 20px;
+}
+
+/* FOOTER */
+footer {
+  background: #3b2f2f;
+  color: white;
+  padding: 40px;
+}
+
+.jadwal-box {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.jadwal-item {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 280px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  border-top: 6px solid #b89b5e;
+}
+
+.jadwal-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 15px;
+}
+
+#namaTamu {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  margin: 10px 0 20px;
+  color: #3b2f2f;
+}
+
+/* MEMPELAI (UKURAN DIPERKECIL) */
+.mempelai-box{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
+.mempelai{
+  max-width:200px;
+}
+
+.mempelai img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:50% 50% 18% 18%;
+  border:3px solid #b89b5e;
+  box-shadow:0 6px 15px rgba(0,0,0,.18);
+  margin-bottom:12px;
+}
+
+.mempelai h3{
+  font-size:18px;
+}
+
+.mempelai p{
+  font-size:14px;
+  opacity:.85;
+}
+
+.ornamen-jawa{
+  display:block;
+  margin:15px auto;
+  width:500px;   /* 🔥 UBAH DI SINI */
+  opacity:0.9;
+}
+
+.ucapan-list{
+  max-width:650px;
+  margin:30px auto 0;
+}
+
+.ucapan-item{
+  background:#fff;
+  padding:16px 20px;
+  margin-bottom:16px;
+  border-radius:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  border-left:5px solid #b89b5e;
+}
+
+.ucapan-nama{
+  font-family:'Cormorant Garamond', serif;
+  font-size:16px;
+  margin-bottom:6px;
+  color:#3b2f2f;
+}
+
+.ucapan-teks{
+  font-size:14px;
+  line-height:1.6;
+  opacity:.9;
+}
+
+.ucapan-status{
+  font-size:12px;
+  margin-top:8px;
+  color:#8b6b2e;
+}
+
+/* KHUSUS HP */
+@media (max-width:600px){
+  .ucapan-item{
+    padding:14px 16px;
+  }
+  .ucapan-teks{
+    font-size:13px;
+  }
+}
+
+/* 6 FOTO TETAP */
+.gallery-static{
+  max-width:900px;
+  margin:20px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.gallery-static img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  cursor:pointer;                  /* 🔥 BIAR BISA DIKLIK */
+}
+
+section {
+  background: rgba(255,255,255,0.9);
+  border-radius: 30px;
+  margin: 60px auto;
+  max-width: 1100px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="musik" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cover-box" data-aos="zoom-in">
+    <p>Kepada Yth.</p>
+<h3 id="namaTamu">Tamu Undangan</h3>
+<p>Undangan Pernikahan</p>
+    <h1>Syifa & Rafli</h1>
+    <p>Minggu, 31 Mei 2026</p>
+    <button onclick="bukaUndangan()">Buka Undangan</button>
+  </div>
+</div>
+
+<!-- MEMPELAI -->
+<section data-aos="fade-up">
+  <h2>Assalamu’alaikum</h2>
+  <div class="divider"></div>
+  <p>
+    Dengan rahmat Allah SWT, kami bermaksud menyelenggarakan pernikahan
+    putra-putri kami
+  </p>
+
+  <div class="mempelai-box">
+
+    <div class="mempelai" data-aos="fade-right">
+      <img src="Syifa.jpg" alt="Syifa" onerror="this.style.display='none'">
+      <h3>Syifa Auliya Ramadhani</h3>
+      <p>Putri Kedua dari Bapak Prawito & Ibu Catur Yuni Astuti</p>
+    </div>
+
+    <div class="mempelai" data-aos="fade-left">
+      <img src="Rafli.jpg" alt="Rafli" onerror="this.style.display='none'">
+      <h3>Rafli Mahardhika</h3>
+      <p>Putra Ketiga dari Bapak Marjuki & Ibu Emah Uhaemah</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- JADWAL ACARA -->
+<section data-aos="fade-up" style="background:#f3ede7;">
+  <h2>Akad dan Resepsi</h2>
+  <div class="divider"></div>
+
+  <p style="font-style:italic; max-width:700px; margin:0 auto 40px;">
+    Dengan mengucap syukur kepada Allah SWT, 
+    semoga memberikan keselamatan, kelancaran, serta berkah pada acara pernikahan putra-putri kami.
+  </p>
+
+  <div class="jadwal-box">
+
+    <div class="jadwal-item">
+      <h3>Akad Nikah</h3>
+      <p>
+        🗓 Minggu, 31 Mei 2026<br>
+        ⏰ 08.00 – 10.00 WIB<br>
+        📍 BSI Convention Center Kaliabang
+      </p>
+    </div>
+
+    <div class="jadwal-item">
+      <h3>Resepsi</h3>
+      <p>
+        🗓 Minggu, 31 Mei 2026<br>
+        ⏰ 11.00 – 13.00 WIB<br>
+        📍 BSI Convention Center Kaliabang
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- QS AR-RUM 21 -->
+<section data-aos="fade-up">
+  <h2>QS Ar-Rum : 21</h2>
+  <div class="divider"></div>
+
+  <p style="
+    font-size:28px;
+    font-family:'Cormorant Garamond', serif;
+    direction: rtl;
+    line-height:2.2;
+    max-width:800px;
+    margin:0 auto;">
+    وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا
+    لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ
+    إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+  </p>
+
+  <p style="max-width:700px;margin:30px auto;line-height:1.8;">
+    “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan
+    pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung
+    dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa
+    kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat
+    tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”
+  </p>
+</section>
+
+
+<!-- COUNTDOWN -->
+<section data-aos="fade-up" style="background:#f3ede7;">
+  <h2>Menuju Hari Bahagia</h2>
+  <div class="divider"></div>
+  <div class="countdown">
+    <div class="time-box"><span id="hari"></span><br>Hari</div>
+    <div class="time-box"><span id="jam"></span><br>Jam</div>
+    <div class="time-box"><span id="menit"></span><br>Menit</div>
+    <div class="time-box"><span id="detik"></span><br>Detik</div>
+  </div>
+</section>
+
+<!-- LOKASI ACARA -->
+<section data-aos="fade-up">
+  <h2>Lokasi Acara</h2>
+  <div class="divider"></div>
+  <p>BSI Convention Center Kaliabang<br>Bekasi Utara</p>
+
+  <!-- QR LOKASI -->
+  <img 
+    src="alamatacara.jpeg"
+    width="200"
+    style="margin:20px auto;display:block;"
+    alt="QR Lokasi Acara">
+
+  <!-- TOMBOL MAPS -->
+  <a 
+    href="https://www.google.com/maps/search/?api=1&query=BSI+Convention+Center+Kaliabang+Bekasi"
+    target="_blank"
+    style="display:inline-block;
+           margin-top:15px;
+           padding:12px 30px;
+           background:#8b6b2e;
+           color:white;
+           border-radius:30px;
+           text-decoration:none;
+           font-weight:bold;">
+    📍 Buka Google Maps
+  </a>
+</section>
+
+<!-- GALERI -->
+<section data-aos="fade-up">
+  <h2>Galeri</h2>
+  <div class="divider"></div>
+
+  <!-- 6 FOTO TETAP -->
+  <div class="gallery-static">
+    <img src="Foto1.jpg">
+    <img src="Foto2.jpg">
+    <img src="Foto3.jpg">
+    <img src="Foto5.jpg">
+    <img src="Foto6.jpg">
+    <img src="Foto4.jpg">
+  </div>
+</section>
+
+
+<!-- AMPLOP DIGITAL -->
+<section data-aos="fade-up" style="background:#f3ede7;">
+  <h2>Amplop Digital</h2>
+  <div class="divider"></div>
+  <p>Doa restu Anda merupakan hadiah terindah bagi kami</p>
+
+  <div style="
+    max-width:420px;
+    margin:30px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    border:2px solid #b89b5e;
+  ">
+
+    <!-- BANK 1 -->
+    <div style="margin-bottom:25px;">
+      <h3>Bank BCA</h3>
+      <p id="rek1">6241689791</p>
+      <p>a.n. Rafli Mahardhika</p>
+      <button onclick="copyText('rek1')"
+        style="
+          padding:10px 25px;
+          background:#8b6b2e;
+          color:white;
+          border:none;
+          border-radius:25px;
+          cursor:pointer;
+        ">
+        Salin Rekening
+      </button>
+    </div>
+
+    <hr style="margin:25px 0">
+
+    <!-- BANK 2 -->
+    <div>
+      <h3>Bank Mandiri</h3>
+      <p id="rek2">1260012493648</p>
+      <p>a.n. Syifa Auliya Ramadhani</p>
+      <button onclick="copyText('rek2')"
+        style="
+          padding:10px 25px;
+          background:#8b6b2e;
+          color:white;
+          border:none;
+          border-radius:25px;
+          cursor:pointer;
+        ">
+        Salin Rekening
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BUKU TAMU & UCAPAN -->
+<section data-aos="fade-up" style="background:#f3ede7;">
+  <h2>Konfirmasi Kehadiran & Ucapan</h2>
+  <div class="divider"></div>
+
+  <p style="max-width:600px;margin:0 auto 25px;">
+    Mohon kesediaan Bapak/Ibu untuk mengisi konfirmasi kehadiran
+    sekaligus doa & ucapan terbaik
+  </p>
+
+  <a href="https://forms.gle/fm8FrpKoJKX65yR59"
+     target="_blank"
+     style="display:inline-block;
+            padding:14px 36px;
+            background:#8b6b2e;
+            color:white;
+            border-radius:30px;
+            text-decoration:none;
+            font-weight:bold;">
+    💌 Konfirmasi Kehadiran & Ucapan
+  </a>
+
+<section data-aos="fade-up" style="background:#fdf9f3;">
+  <h2>Ucapan & Doa</h2>
+  <div class="divider"></div>
+
+  <div id="ucapanList" class="ucapan-list">
+    <p style="text-align:center;opacity:.6;">Memuat ucapan...</p>
+  </div>
+</section>
+
+</section>
+
+
+<script>
+function copyText(id){
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text);
+  alert("Nomor rekening berhasil disalin");
+}
+</script>
+
+<footer>
+  <p>Hormat Kami</p>
+  <h3>Syifa & Rafli</h3>
+</footer>
+
+<!-- SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1200 });
+
+// COUNTDOWN
+const target = new Date("May 31, 2026 09:00:00").getTime();
+setInterval(()=>{
+  let now = new Date().getTime();
+  let sisa = target - now;
+  document.getElementById("hari").innerHTML = Math.floor(sisa/(1000*60*60*24));
+  document.getElementById("jam").innerHTML = Math.floor((sisa%(1000*60*60*24))/(1000*60*60));
+  document.getElementById("menit").innerHTML = Math.floor((sisa%(1000*60*60))/(1000*60));
+  document.getElementById("detik").innerHTML = Math.floor((sisa%(1000*60))/1000);
+},1000);
+</script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const tamu = params.get("tamu");
+
+if(tamu){
+  document.getElementById("namaTamu").innerText = decodeURIComponent(tamu);
+}
+</script>
+
+</script>
+
+<script>
+fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vRyXZBclJa1vH02xplusq5B5Ugzb8oLKL6tixz1F7yIWrP-DtaF7RM2CSEN9XVg66U7nTosZCpVKlOu/pub?output=csv")
+  .then(res => res.text())
+  .then(text => {
+    const rows = text.split("\n").slice(1).reverse();
+    const container = document.getElementById("ucapanList");
+    container.innerHTML = "";
+
+    rows.slice(0,8).forEach(row => {
+      const cols = row.split(",");
+
+      const nama   = cols[1]?.replace(/"/g,"");
+      const hadir  = cols[2]?.replace(/"/g,"");
+      const ucapan = cols[3]?.replace(/"/g,"");
+
+      if(!nama || !ucapan) return;
+
+      container.innerHTML += `
+        <div class="ucapan-item" data-aos="fade-up">
+          <div class="ucapan-nama">${nama}</div>
+          <div class="ucapan-teks">"${ucapan}"</div>
+          <div class="ucapan-status">${hadir}</div>
+        </div>
+      `;
+    });
+
+    if(container.innerHTML === ""){
+      container.innerHTML = "<p style='text-align:center;'>Belum ada ucapan</p>";
+    }
+  });
+</script>
+
+<script>
+AOS.init({
+  duration: 1200,
+  once: true
+});
+
+function bukaUndangan(){
+  const cover = document.getElementById("cover");
+  const musik = document.getElementById("musik");
+
+  // play musik
+  if (musik) musik.play();
+
+  // animasi fade out cover
+  cover.style.transition = "opacity 0.8s ease";
+  cover.style.opacity = "0";
+
+  setTimeout(() => {
+    cover.style.display = "none";
+
+    // scroll dikit supaya AOS ke-trigger
+    window.scrollTo({
+      top: 100,
+      behavior: "smooth"
+    });
+
+    // refresh AOS dengan aman
+    if (typeof AOS !== "undefined") {
+      AOS.refreshHard();
+    }
+  }, 800);
+}
+</script>
+
+</body>
+</html>
